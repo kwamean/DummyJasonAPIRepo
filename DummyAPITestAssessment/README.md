@@ -38,6 +38,7 @@ Playwright pwsh bin/Debug/net8.0/playwright.ps1 install
 - Price calculations and assertions are done using decimal types, which ensures accuracy and avoids floating-point errors.
 - The project uses a modular approach, with separate classes for API helpers, configuration readers, and step definitions, which improves maintainability and scalability.
 
+
 ## Next steps for development:
 - Schema validation for API responses to ensure they meet expected formats and structures.
 - Mask sensitive data in logs and reports to protect sensitive information.
