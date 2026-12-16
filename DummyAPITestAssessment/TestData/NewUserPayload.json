@@ -1,0 +1,22 @@
+{
+  "firstName": "Kay",
+  "lastName": "Trump",
+  "age": 70,
+  "gender": "male",
+  "hair": {
+    "color": "Black",
+    "type": "Curly"
+  },
+  "address": {
+    "address": "123 Downing Street",
+    "city": "London",
+    "state": "Greater London",
+    "stateCode": "GL",
+    "postalCode": "12345",
+    "coordinates": {
+      "lat": 12.34,
+      "lng": 56.78
+    },
+    "country": "Testland"
+  }
+} 
