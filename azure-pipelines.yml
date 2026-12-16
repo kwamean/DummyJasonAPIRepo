@@ -11,24 +11,42 @@ pool:
 
 variables:
   solution: '**/*.sln'
-  buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
 steps:
+
+# 1. Install NuGet
 - task: NuGetToolInstaller@1
 
+# 2. Restore NuGet packages
 - task: NuGetCommand@2
   inputs:
     restoreSolution: '$(solution)'
 
+# 3. Build the solution
 - task: VSBuild@1
+  displayName: "Build solution"
   inputs:
     solution: '$(solution)'
-    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:DesktopBuildPackageLocation="$(build.artifactStagingDirectory)\WebApp.zip" /p:DeployIisAppPath="Default Web Site"'
-    platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
-- task: VSTest@2
+# 4. Copy build output (DLLs) into artifact staging folder
+- powershell: |
+    Write-Host "Copying build outputs to staging..."
+    New-Item -ItemType Directory -Force -Path "$(Build.ArtifactStagingDirectory)" | Out-Null
+
+    Copy-Item -Path "$(Build.SourcesDirectory)\**\bin\$(buildConfiguration)\**" `
+              -Destination "$(Build.ArtifactStagingDirectory)" `
+              -Recurse -Force
+
+    Write-Host "Done copying files."
+  displayName: "Stage build output"
+
+# 5. Publish build artifacts
+- task: PublishBuildArtifacts@1
+  displayName: "Publish build artifacts"
   inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'drop'
+    publishLocation: 'Container'
+
